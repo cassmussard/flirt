@@ -1,0 +1,10 @@
+[workspace]
+authors = ["Cassandra Mussard <cassandra.mussard@utoulouse.fr>"]
+channels = ["conda-forge"]
+name = "flirt"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
