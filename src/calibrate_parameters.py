@@ -2,7 +2,7 @@ import torch
 import numpy as np
 import math
 from jaxtyping import Float
-from flirt import calculate_reflectance
+from src.flirt import calculate_reflectance
 
 class GMM_Kdrymatter(torch.nn.Module):
     def __init__(self, 
