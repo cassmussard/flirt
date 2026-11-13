@@ -8,3 +8,20 @@ version = "0.1.0"
 [tasks]
 
 [dependencies]
+pytorch = ">=2.14.1,<3"
+torchvision = ">=0.29.2,<0.30"
+torchaudio = ">=2.11.1,<3"
+jaxtyping = ">=0.3.11,<0.4"
+scipy = ">=1.18.1,<2"
+numpy = ">=2.5.4,<3"
+scikit-learn = ">=1.9.1,<2"
+matplotlib = ">=3.11.2,<4"
+pandas = ">=3.1.1,<4"
+
+[pypi-dependencies]
+ruff = ">=0.17.5, <0.18"
+mypy = ">=2.4.1, <3"
+pandas-stubs = ">=3.1.0.261029, <4"
+scipy-stubs = ">=1.18.1.1, <2"
+scikit-learn-stubs = ">=0.0.3, <0.0.4"
+

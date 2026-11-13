@@ -5,6 +5,7 @@ https://src.koda.cnrs.fr/mmdc/prosailvae/-/blob/main/src/prosailvae/expi_torch.p
 
 import torch
 
+
 def pos_expi(x):
     k = torch.arange(1, 75, dtype=x.dtype, device=x.device)
     r = torch.cumprod(x.unsqueeze(-1) * k / torch.square(k + 1), dim=-1)
