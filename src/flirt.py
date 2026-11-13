@@ -6,7 +6,7 @@ containing 2 layers: cuticle and epidermis/mesophyll
 import torch
 import math
 from jaxtyping import Float
-from expi_torch import Expi
+from src.expi_torch import Expi
 
 def interface_reflectance(
     n1: Float[torch.Tensor, "n_lambdas 1"],
