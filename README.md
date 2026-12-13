@@ -2,7 +2,7 @@
 
 FLIRT is a leaf radiative transfer model that simulates the reflectance spectra in the thermal infrared domain ($8-14 \mu m$) from several biophyiscal parameters:
 
-- Leaf water content ($C_[water]$) expressed in $g.cm^{-2}$.
+- Leaf water content ($C_{water}$) expressed in $g.cm^{-2}$.
 - Leaf dry matter content ($C_{drymatter}$) expressed in $g.cm^{-2}$.
 - Cuticle thickness $d_1$ in $\mu m$.
 - Abundances $\alpha$, $\beta$, $\gamma$, $\delta$ that allow to calculate the extinction coefficient $\kappa_1(\lambda)$. 
