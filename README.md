@@ -1,9 +1,9 @@
 # FLIRT: a Foliar Layered Infrared Radiative Transfer model 
 
-FLIRT is a leaf radiative transfer model that simulates the reflectance spectra in the thermal infrared domain (8-14$\mu$) from several biophyiscal parameters:
+FLIRT is a leaf radiative transfer model that simulates the reflectance spectra in the thermal infrared domain ($8-14 \mu m$) from several biophyiscal parameters:
 
-- Leaf water content ((C_{\mathrm{water}})) expressed in $g.cm-{-2}$.
-- Leaf dry matter content ((C_{\mathrm{water}})) expressed in $g.cm-{-2}$.
+- Leaf water content ($C_[water]$) expressed in $g.cm^{-2}$.
+- Leaf dry matter content ($C_{drymatter}$) expressed in $g.cm^{-2}$.
 - Cuticle thickness $d_1$ in $\mu m$.
 - Abundances $\alpha$, $\beta$, $\gamma$, $\delta$ that allow to calculate the extinction coefficient $\kappa_1(\lambda)$. 
 
@@ -49,9 +49,10 @@ $C_{water}$, $C_{drymatter}$ are expressed in $g.cm^{-2}$ and $d_1$ in $\mu m$.
 To run the model and reproduce the results presented in the paper, you must request access to the [1] dataset here: https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-xs2-44qq 
 
 You will have to store: 
--C_water, C_drymatter, R_target in a .pt file in the folder data/
--d_1 must be measured from the images and stored in a .pt file in the folder data/
--$\alpha$, $\beta$, $\gamma$, $\delta$ must be inverted using the inversion mode of FLIRT and sotred in separated files in the folder data/ 
+
+- $C_{water}$, $C_{drymatter}$, $R_{target}$ in a .pt file in the folder data/
+- $d_1$ must be measured from the images and stored in a .pt file in the folder data/
+- $\alpha$, $\beta$, $\gamma$, $\delta$ must be inverted using the inversion mode of FLIRT and sotred in separated files in the folder data/ 
 
 ### Forward 
 
@@ -79,6 +80,11 @@ pixi run python main.py --mode inversion
 ```
 
 It uses $C_{water}$, $C_{drymatter}$ and $d_1$ as well as target reflectance spectra to invert, by gradient descent, $\alpha$, $\beta$, $\gamma$ and $\delta$.
+
+
+## Reference
+
+[1] : Buitrago, M.F., Groen, T.A., Skidmore, A.K., Hecker, C.A., 2016. Leaf traits and infrared spectra of 20 plant species. URL: https://doi.org/10.17026/DANS-XS2-44QQ, doi:10.17026/DANS-XS2-44QQ.
 
 ## License 
 
