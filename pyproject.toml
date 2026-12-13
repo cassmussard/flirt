@@ -29,6 +29,15 @@ line-length = 88
 select = ["E", "F", "I", "B"]
 ignore = ["F821", "F722", "B023"]
 
+[tool.pixi.feature.test.dependencies]
+pytest = "*"
+
+[tool.pixi.environments]
+test = ["test"]
+
+[environments]
+test = ["test"]
+
 [tool.mypy]
 python_version = "3.12"
 warn_return_any = true
