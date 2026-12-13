@@ -3,7 +3,7 @@
 import pytest
 import torch
 
-from flirt.src.calibrate_parameters import (
+from calibrate_parameters import (
     GMM_Kdrymatter,
     CalibrateParameters,
     optimize_parameters,
@@ -270,10 +270,13 @@ def test_optimize_parameters_output(test_data, monkeypatch):
     Check that the optimized parameters respect the physical constraints
     """
     class FakeLBFGS:
-        """Simulate LBFGS with just one run of closure function"""
-
         def __init__(self, params, **kwargs):
             self.params = list(params)
+
+        def zero_grad(self):
+            for param in self.params:
+                if param.grad is not None:
+                    param.grad.zero_()
 
         def step(self, closure):
             return closure()

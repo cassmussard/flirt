@@ -3,7 +3,7 @@
 import pytest
 import torch
 
-from flirt.src.inversion import CalibrateParameters, inversion_parameters
+from inversion import CalibrateParameters, inversion_parameters
 
 
 @pytest.fixture
