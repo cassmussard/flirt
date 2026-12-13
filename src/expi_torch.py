@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2024 CESBIO / Centre National d'Etudes Spatiales
 """
 Exponential integral Ei in Pytorch from:
 https://src.koda.cnrs.fr/mmdc/prosailvae/-/blob/main/src/prosailvae/expi_torch.py?ref_type=heads

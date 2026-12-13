@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2024 CESBIO / Centre National d'Etudes Spatiales
 """
 FLIRT :Foliar Layered Infrared Radiative Transfer model
 containing 2 layers: cuticle and epidermis/mesophyll
