@@ -15,7 +15,7 @@ FLIRT is a leaf radiative transfer model that simulates the reflectance spectra 
 First, you need to clone the repository:
 
 ```
-git clone https://src.koda.cnrs.fr/smj4wzsy/flirt.git
+git clone https://github.com/cassmussard/flirt.git
 ```
 
 Pixi is used to manage the python environment. To install it refer to [text](https://pixi.sh/latest/).
