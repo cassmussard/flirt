@@ -16,7 +16,18 @@ from calibrate_parameters import optimize_parameters
 from flirt import calculate_reflectance
 from inversion import inversion_parameters
 
+def check_data_files(files):
+    missing_files = [
+        file for file in files
+        if not os.path.isfile(os.path.join("./data", file))
+    ]
 
+    if missing_files:
+        raise FileNotFoundError(
+            "The following required data files are missing from './data/':\n"
+            + "\n".join(f"  - {file}" for file in missing_files)
+        )
+    
 def calculate_metrics(
     R_target: Float[torch.Tensor, "n_lambdas nb_leaf"],
     R_pred: Float[torch.Tensor, "n_lambdas nb_leaf"],
@@ -291,13 +302,19 @@ if __name__ == "__main__":
     n2 = torch.load("./calibrated_parameters/n2.pt", weights_only=False).to(device)
 
     if mode == "inversion":
+        check_data_files([
+            "C_water.pt",
+            "C_drymatter.pt",
+            "d1.pt",
+            "R_target.pt",
+        ])
         # Load data
-        C_water_val = torch.load("./data/C_water_val.pt", weights_only=False).to(device)
+        C_water_val = torch.load("./data/C_water.pt", weights_only=False).to(device)
         C_drymatter_val = torch.load(
-            "./data/C_drymatter_val.pt", weights_only=False
+            "./data/C_drymatter.pt", weights_only=False
         ).to(device)
-        d1_val = torch.load("./data/d1_val.pt", weights_only=False).to(device)
-        R_target_val = torch.load("./data/R_target_val.pt", weights_only=False).to(
+        d1_val = torch.load("./data/d1.pt", weights_only=False).to(device)
+        R_target_val = torch.load("./data/R_target.pt", weights_only=False).to(
             device
         )
         nb_leaf = R_target_val.shape[1]
@@ -322,17 +339,23 @@ if __name__ == "__main__":
         torch.save(delta, "./output/delta.pt")
 
     elif mode == "calibration":
+        check_data_files([
+            "C_water.pt",
+            "C_drymatter.pt",
+            "d1.pt",
+            "R_target.pt",
+        ])
         C_water_calibration = torch.load(
-            "./data/C_water_calibration.pt", weights_only=False
+            "./data/C_water.pt", weights_only=False
         ).to(device)
         C_drymatter_calibration = torch.load(
-            "./data/C_drymatter_calibration.pt", weights_only=False
+            "./data/C_drymatter.pt", weights_only=False
         ).to(device)
-        d1_calibration = torch.load("./data/d1_calibration.pt", weights_only=False).to(
+        d1_calibration = torch.load("./data/d1.pt", weights_only=False).to(
             device
         )
         R_target_calibration = torch.load(
-            "./data/R_target_calibration.pt", weights_only=False
+            "./data/R_target.pt", weights_only=False
         ).to(device)
         nb_leaf = R_target_calibration.shape[1]
 
@@ -354,15 +377,25 @@ if __name__ == "__main__":
         torch.save(n2_optimized, "./output/n2.pt")
 
     else:
+        check_data_files([
+            "C_water.pt",
+            "C_drymatter.pt",
+            "d1.pt",
+            "R_target.pt",
+            "alpha.pt",
+            "beta.pt",
+            "gamma.pt",
+            "delta.pt"
+        ])
         # Load data
-        C_water_val = torch.load("./data/C_water_val.pt").to(device)
-        C_drymatter_val = torch.load("./data/C_drymatter_val.pt").to(device)
-        d1_val = torch.load("./data/d1_val.pt").to(device)
-        alpha_val = torch.load("./data/alpha_val.pt").to(device)
-        beta_val = torch.load("./data/beta_val.pt").to(device)
-        gamma_val = torch.load("./data/gamma_val.pt").to(device)
-        delta_val = torch.load("./data/delta_val.pt").to(device)
-        R_target_val = torch.load("./data/R_target_val.pt").to(device)
+        C_water_val = torch.load("./data/C_water.pt").to(device)
+        C_drymatter_val = torch.load("./data/C_drymatter.pt").to(device)
+        d1_val = torch.load("./data/d1.pt").to(device)
+        alpha_val = torch.load("./data/alpha.pt").to(device)
+        beta_val = torch.load("./data/beta.pt").to(device)
+        gamma_val = torch.load("./data/gamma.pt").to(device)
+        delta_val = torch.load("./data/delta.pt").to(device)
+        R_target_val = torch.load("./data/R_target.pt").to(device)
 
         # Calculate extinction coefficient of cuticle layer using endmembers 
         # and abundances
